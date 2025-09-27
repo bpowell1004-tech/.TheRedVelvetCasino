@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Red Velvet — Syndicate Operated, Vultures Company</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="games.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>♦ The Red Velvet ♦</h1>
+    <div class="sub">Syndicate Operated • Vultures Company • Currency: Caps</div>
+    <nav>
+      <button data-tab="lobby" class="tabbtn active">Lobby</button>
+      <button data-tab="games" class="tabbtn">Game Table</button>
+      <button data-tab="observer" class="tabbtn">Observer</button>
+      <button data-tab="admin" class="tabbtn">Admin & Ledger</button>
+      <button data-tab="help" class="tabbtn">Help</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="lobby" class="tab show">
+      <div class="card">
+        <h3>Your Identity</h3>
+        <label>Display Name <input id="meName" placeholder="O1-Blackwing"/></label>
+        <label>Preferred Area
+          <select id="meArea">
+            <option value="floor">Red Velvet (Floor)</option>
+            <option value="loft">Ebon Club (Card Loft)</option>
+            <option value="arena">Fight Arena</option>
+            <option value="den">Syndicate Den (VIP)</option>
+          </select>
+        </label>
+        <button id="saveMe">Save</button>
+        <div id="meSaved" class="muted"></div>
+      </div>
+
+      <div class="card">
+        <h3>Create Table</h3>
+        <label>Game
+          <select id="createGame">
+            <option>Roulette</option>
+            <option>Blackjack</option>
+            <option>Baccarat</option>
+            <option>Dice Duel</option>
+            <option>High–Low</option>
+            <option>Slots</option>
+            <option>Video Poker</option>
+            <option>Keno</option>
+            <option>War</option>
+            <option>Wheel of Fate</option>
+            <option>Fight Bets</option>
+          </select>
+        </label>
+        <label>Table Name <input id="createName" placeholder="Velvet-01"/></label>
+        <label>Max Players <input id="createMax" type="number" value="4" min="1" max="10"/></label>
+        <button id="createTable" class="gold">Create</button>
+      </div>
+
+      <h3>Open Tables</h3>
+      <div id="tables" class="grid"></div>
+    </section>
+
+    <section id="games" class="tab">
+      <div id="mount"></div>
+    </section>
+
+    <section id="observer" class="tab">
+      <h2>Observer Board</h2>
+      <div id="observerList" class="grid"></div>
+    </section>
+
+    <section id="admin" class="tab">
+      <div class="card">
+        <h3>House Settings (Client)</h3>
+        <label>House Cut % <input id="houseCut" type="number" value="10" min="0" max="25"/></label>
+        <label>Floor Max Bet <input id="limitFloor" type="number" value="1000"/></label>
+        <label>Loft Max Bet <input id="limitLoft" type="number" value="3000"/></label>
+        <label>Arena Max Bet <input id="limitArena" type="number" value="2000"/></label>
+        <label>Den Max Bet <input id="limitDen" type="number" value="4000"/></label>
+        <button id="saveHouse" class="gold">Save (local)</button>
+      </div>
+
+      <div class="card">
+        <h3>Ledger (Last 1,000)</h3>
+        <button id="fetchLedger">Refresh</button>
+        <pre id="ledgerOut" class="log"></pre>
+      </div>
+    </section>
+
+    <section id="help" class="tab">
+      <div class="card">
+        <h3>How it works</h3>
+        <p>Create a table in the Lobby. Share the site link so others can join or spectate. All game outcomes, caps bets, and payouts are computed on the server and recorded to the Ledger.</p>
+        <ul>
+          <li>Area Limits: Floor 1,000 • Loft 3,000 • Arena 2,000 • Den 4,000</li>
+          <li>House Cut default: 10%</li>
+          <li>Branding: “Syndicate Operated, Vultures Company”</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">© The Red Velvet • Syndicate Operated • Vultures Company</footer>
+</body>
+</html>

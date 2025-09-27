@@ -1,0 +1,1 @@
+const SERVER_URL = localStorage.getItem('rv_server_url') || 'http://localhost:8080';
